@@ -56,12 +56,6 @@
         "LiveSectionAnalyzer": {
           "name": "LiveSectionAnalyzer",
           "official": true
-        },
-        "FreeCAD-Lathe-Workbench": {
-          "name": "Lathe CAM",
-          "repository": "https://github.com/Maurone76/FreeCAD-Lathe-Workbench",
-          "git_ref": "main",
-          "package_xml": "metadata/FreeCAD-Lathe-Workbench.xml"
         }
       }
     }
