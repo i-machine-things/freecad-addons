@@ -56,7 +56,6 @@ An addon with versions in the FreeCAD column only shows in the Addon Manager of 
 |---|---|---|---|
 | Pimp My FreeCAD | `Mod/PimpMyFreeCAD` | [sedatkrn/PimpMyFreeCAD](https://github.com/sedatkrn/PimpMyFreeCAD) `main` |  |
 | LiveSectionAnalyzer | `Mod/LiveSectionAnalyzer` | FreeCAD's official catalog |  |
-| Lathe CAM | `Mod/FreeCAD-Lathe-Workbench` | [Maurone76/FreeCAD-Lathe-Workbench](https://github.com/Maurone76/FreeCAD-Lathe-Workbench) `main` |  |
 
 ### Left out of the official catalog
 
