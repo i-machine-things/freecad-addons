@@ -49,6 +49,7 @@ An addon with versions in the FreeCAD column only shows in the Addon Manager of 
 |---|---|---|---|
 | Weld | `Mod/Weld` | [i-machine-things/freecad-weld](https://github.com/i-machine-things/freecad-weld) `master` |  |
 | DXF Export Units | `Mod/DXFExportUnits` | [i-machine-things/DXFExportUnits](https://github.com/i-machine-things/DXFExportUnits) `main` | 1.1.3 and later |
+| CAM Cutter Comp | `Mod/freecad-cam-cutter-comp` | [i-machine-things/freecad-cam-cutter-comp](https://github.com/i-machine-things/freecad-cam-cutter-comp) `main` | 26.3.0 and later |
 
 ### Not mine, but I use them
 
