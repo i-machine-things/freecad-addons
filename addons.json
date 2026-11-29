@@ -41,6 +41,12 @@
           "git_ref": "main",
           "package_xml": "metadata/DXFExportUnits.xml",
           "freecad_min": "1.1.3"
+        },
+        "freecad-cam-cutter-comp": {
+          "name": "CAM Cutter Comp",
+          "repository": "https://github.com/i-machine-things/freecad-cam-cutter-comp",
+          "git_ref": "main",
+          "freecad_min": "26.3.0"
         }
       }
     },
