@@ -43,6 +43,8 @@ An addon with versions in the FreeCAD column only shows in the Addon Manager of 
 | estimateWB (fork) | `Mod/estimateWB` | [i-machine-things/estimateWB](https://github.com/i-machine-things/estimateWB) `custom` |  |
 | In-process Stock | `Mod/freecad-inprocess-stock` | [i-machine-things/freecad-inprocess-stock](https://github.com/i-machine-things/freecad-inprocess-stock) `main` | 26.3.0 and later |
 | CAM Cutter Comp | `Mod/freecad-cam-cutter-comp` | [i-machine-things/freecad-cam-cutter-comp](https://github.com/i-machine-things/freecad-cam-cutter-comp) `main` | 26.3.0 and later |
+| CAM WCS | `Mod/freecad-cam-wcs` | [i-machine-things/freecad-cam-wcs](https://github.com/i-machine-things/freecad-cam-wcs) `main` | 26.3.0 and later |
+| Shop Floor Setup Sheet | `Mod/freecad-shop-floor-setup-sheet` | [i-machine-things/freecad-shop-floor-setup-sheet](https://github.com/i-machine-things/freecad-shop-floor-setup-sheet) `main` | 26.3.0 and later |
 
 ### Work in progress
 

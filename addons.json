@@ -26,6 +26,18 @@
           "repository": "https://github.com/i-machine-things/freecad-cam-cutter-comp",
           "git_ref": "main",
           "freecad_min": "26.3.0"
+        },
+        "freecad-cam-wcs": {
+          "name": "CAM WCS",
+          "repository": "https://github.com/i-machine-things/freecad-cam-wcs",
+          "git_ref": "main",
+          "freecad_min": "26.3.0"
+        },
+        "freecad-shop-floor-setup-sheet": {
+          "name": "Shop Floor Setup Sheet",
+          "repository": "https://github.com/i-machine-things/freecad-shop-floor-setup-sheet",
+          "git_ref": "main",
+          "freecad_min": "26.3.0"
         }
       }
     },
