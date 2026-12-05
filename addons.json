@@ -38,6 +38,12 @@
           "repository": "https://github.com/i-machine-things/freecad-shop-floor-setup-sheet",
           "git_ref": "main",
           "freecad_min": "26.3.0"
+        },
+        "DXFExportUnits": {
+          "name": "DXF Export Units",
+          "repository": "https://github.com/i-machine-things/DXFExportUnits",
+          "git_ref": "main",
+          "freecad_min": "26.3.0"
         }
       }
     },
@@ -52,13 +58,6 @@
           "repository": "https://github.com/i-machine-things/freecad-weld",
           "git_ref": "master",
           "icon": "Resources/icons/Weld.svg"
-        },
-        "DXFExportUnits": {
-          "name": "DXF Export Units",
-          "repository": "https://github.com/i-machine-things/DXFExportUnits",
-          "git_ref": "main",
-          "package_xml": "metadata/DXFExportUnits.xml",
-          "freecad_min": "1.1.3"
         }
       }
     },

@@ -45,13 +45,13 @@ An addon with versions in the FreeCAD column only shows in the Addon Manager of 
 | CAM Cutter Comp | `Mod/freecad-cam-cutter-comp` | [i-machine-things/freecad-cam-cutter-comp](https://github.com/i-machine-things/freecad-cam-cutter-comp) `main` | 26.3.0 and later |
 | CAM WCS | `Mod/freecad-cam-wcs` | [i-machine-things/freecad-cam-wcs](https://github.com/i-machine-things/freecad-cam-wcs) `main` | 26.3.0 and later |
 | Shop Floor Setup Sheet | `Mod/freecad-shop-floor-setup-sheet` | [i-machine-things/freecad-shop-floor-setup-sheet](https://github.com/i-machine-things/freecad-shop-floor-setup-sheet) `main` | 26.3.0 and later |
+| DXF Export Units | `Mod/DXFExportUnits` | [i-machine-things/DXFExportUnits](https://github.com/i-machine-things/DXFExportUnits) `main` | 26.3.0 and later |
 
 ### Work in progress
 
 | Addon | Installs as | Source | FreeCAD |
 |---|---|---|---|
 | Weld | `Mod/Weld` | [i-machine-things/freecad-weld](https://github.com/i-machine-things/freecad-weld) `master` |  |
-| DXF Export Units | `Mod/DXFExportUnits` | [i-machine-things/DXFExportUnits](https://github.com/i-machine-things/DXFExportUnits) `main` | 1.1.3 and later |
 
 ### Not mine, but I use them
 
