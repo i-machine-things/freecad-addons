@@ -52,17 +52,19 @@ An addon with versions in the FreeCAD column only shows in the Addon Manager of 
 |---|---|---|---|
 | Weld | `Mod/Weld` | [i-machine-things/freecad-weld](https://github.com/i-machine-things/freecad-weld) `master` |  |
 | DXF Export Units | `Mod/DXFExportUnits` | [i-machine-things/DXFExportUnits](https://github.com/i-machine-things/DXFExportUnits) `main` | 1.1.3 and later |
+| Hole Count | `Mod/freecad-holecount` | [i-machine-things/freecad-holecount](https://github.com/i-machine-things/freecad-holecount) `master` |  |
 
 ### Not mine, but I use them
 
 | Addon | Installs as | Source | FreeCAD |
 |---|---|---|---|
 | Pimp My FreeCAD | `Mod/PimpMyFreeCAD` | [sedatkrn/PimpMyFreeCAD](https://github.com/sedatkrn/PimpMyFreeCAD) `main` |  |
-| LiveSectionAnalyzer | `Mod/LiveSectionAnalyzer` | FreeCAD's official catalog |  |
+| LiveSectionAnalyzer (fork) | `Mod/LiveSectionAnalyzer` | [i-machine-things/FreeCAD-LiveSectionAnalyzer](https://github.com/i-machine-things/FreeCAD-LiveSectionAnalyzer) `main` |  |
 
 ### Left out of the official catalog
 
 - **Estimate**: The original of estimateWB. Both install the same freecad.estimateWB Python package, so FreeCAD can only load one of them.
+- **LiveSectionAnalyzer**: The original of LiveSectionAnalyzer (fork). Both install to Mod/LiveSectionAnalyzer, so the fork, with its fixes, is listed instead.
 
 <!-- addons:end -->
 
