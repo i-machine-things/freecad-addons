@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import copy
 import datetime
 import hashlib
 import html
@@ -265,6 +266,99 @@ def mark_official_entry(entries: list, section: dict, config: dict) -> None:
             )
 
 
+def version_key(value) -> tuple[int, ...] | None:
+    """A FreeCAD version limit, as written in addons.json ("26.3.0") or in the official catalog
+    ({"version_as_list": [1, 1, 0, ""]}), as numbers to compare. None means no limit."""
+    if value is None:
+        return None
+    if isinstance(value, dict):
+        value = value.get("version_as_list")
+    if isinstance(value, str):
+        value = value.split(".")
+    try:
+        numbers = [int(part) for part in value if str(part) != ""]
+    except (TypeError, ValueError) as e:
+        raise BuildError(f"cannot read the FreeCAD version {value!r}") from e
+    return tuple(numbers + [0] * (3 - len(numbers)))
+
+
+def offered_addons(config: dict, catalog: dict) -> list[tuple[str, tuple[int, ...] | None, object]]:
+    """The addons the catalog addon offers to install: (addon ID, the lowest FreeCAD version it
+    shows in as numbers, that limit as written in its catalog entry). No limit is (ID, None, None)."""
+    offer = config["catalog_addon"].get("offer", [])
+    unknown = set(offer) - {section["id"] for section in config["sections"]}
+    if unknown:
+        raise BuildError(f"catalog_addon offers sections that do not exist: {sorted(unknown)}")
+    result = []
+    for section, addon_id, _spec in listed_addons(config):
+        if section["id"] not in offer:
+            continue
+        entries = catalog.get(addon_id) or []
+        if not entries:
+            raise BuildError(f"catalog_addon offers {addon_id}, which is not in the catalog")
+        limits = []
+        for entry in entries:
+            # An upper limit would need entries that stop offering the addon above it. The Addon
+            # Manager treats a dependency it cannot find as a Python package and offers to pip
+            # install that name, so refuse rather than risk it.
+            if entry.get("freecad_max") is not None:
+                raise BuildError(
+                    f"{addon_id} has a freecad_max, which catalog_addon cannot offer safely: "
+                    "take its section out of offer"
+                )
+            limits.append((version_key(entry.get("freecad_min")), entry.get("freecad_min")))
+        if any(key is None for key, _ in limits):
+            result.append((addon_id, None, None))
+        else:
+            key, raw = min(limits, key=lambda limit: limit[0])
+            result.append((addon_id, key, raw))
+    return result
+
+
+def with_dependencies(xml_text: str, addon_ids: list[str]) -> str:
+    """Add each addon as a <depend type="addon">, before <content>."""
+    root, ns = parse_package(xml_text)
+    content = root.find(q(ns, "content"))
+    index = list(root).index(content) if content is not None else len(root)
+    for offset, addon_id in enumerate(addon_ids):
+        depend = ET.Element(q(ns, "depend"), {"type": "addon"})
+        depend.text = addon_id
+        depend.tail = "\n  "
+        root.insert(index + offset, depend)
+    return '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(root, encoding="unicode") + "\n"
+
+
+def add_catalog_addon(config: dict, catalog: dict, workdir: Path) -> None:
+    """List this repository in its own catalog, with the offered addons as its dependencies. The
+    Addon Manager then offers to install the missing ones when the catalog addon is installed, and
+    asks again whenever it opens while one is missing, until it is told to ignore them.
+
+    The dependencies are only in the catalog's copy of package.xml, where every name is a catalog
+    entry. The Addon Manager uses the first entry that suits the running FreeCAD, so there is one
+    entry per lower version limit, highest first, each depending only on the addons that show in
+    that FreeCAD, and a last entry with no limit for the addons that show everywhere."""
+    spec = config["catalog_addon"]
+    addon_id = spec["id"]
+    if addon_id in catalog:
+        raise BuildError(f"catalog_addon {addon_id} is already in the catalog")
+    offered = offered_addons(config, catalog)
+    base = build_entry(addon_id, spec, {"id": "catalog"}, config, workdir)
+    xml_text = base["metadata"]["package_xml"]
+    if not xml_text:
+        raise BuildError(f"catalog_addon {addon_id} has no package.xml")
+    limits = {key: raw for _, key, raw in offered if key is not None}
+    entries = []
+    for key in sorted(limits, reverse=True) + [None]:
+        depends = [a for a, k, _ in offered if k is None or (key is not None and k <= key)]
+        entry = copy.deepcopy(base)
+        entry["freecad_min"] = limits.get(key)
+        entry["metadata"]["package_xml"] = with_dependencies(xml_text, depends)
+        entries.append(entry)
+        where = "every FreeCAD" if key is None else "FreeCAD " + ".".join(map(str, key)) + " and later"
+        print(f"{addon_id}: in {where}, offers {', '.join(depends) or 'nothing'}")
+    catalog[addon_id] = entries
+
+
 def summarize(addon_id: str, section: dict, spec: dict, entry: dict) -> dict:
     metadata = entry.get("metadata") or {}
     name, version, description = spec.get("name", addon_id), "", ""
@@ -318,6 +412,8 @@ def build(out_dir: Path) -> None:
                     )
                 catalog[addon_id] = [build_entry(addon_id, spec, section, config, Path(tmp))]
             summaries.append(summarize(addon_id, section, spec, catalog[addon_id][0]))
+        if "catalog_addon" in config:
+            add_catalog_addon(config, catalog, Path(tmp))
 
     payload = json.dumps(catalog, indent="  ").encode("utf-8")
     buffer = io.BytesIO()

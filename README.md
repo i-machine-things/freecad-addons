@@ -11,6 +11,9 @@ Add this repository to the Addon Manager once, and it lists every addon below:
 1. In the Addon Manager's settings, under **Custom repositories**, add `https://github.com/i-machine-things/freecad-addons` with branch `main`.
 2. Close the settings. The Addon Manager now lists **i-machine-things addons** (FreeCAD 1.1 shows it as **freecad-addons**). Install it.
 3. Restart FreeCAD.
+4. Back in the Addon Manager's settings, remove the custom repository you added in step 1. The addon stays installed, and now updates from this catalog, which is what lets it offer the other addons.
+
+The next time you open the Addon Manager, it offers to install the addons under **Released** and **Not mine, but I use them** below, in a dialog that calls them missing dependencies. It offers only the ones that show in your FreeCAD version and aren't installed yet. **Yes** installs all of them. **Ignore** installs none, and the Addon Manager doesn't ask about those again, only about addons added to the list later. To pick only some, click **Ignore** and install those one by one. If you set the catalog address yourself (below), the same dialog comes up when you install **i-machine-things addons**.
 
 Installing it points the Addon Manager at this catalog: its `Init.py` sets the catalog address when FreeCAD starts. The Addon Manager's settings have no field for that address.
 
@@ -80,7 +83,8 @@ Every hour, [the publish workflow](.github/workflows/publish.yml) runs `build.py
 2. Removes the addons under `hide` in `addons.json`.
 3. Clones each addon listed in `addons.json` at its branch. From each clone it reads the same files FreeCAD's own catalog generator reads: `package.xml`, the icon, `requirements.txt` and `metadata.txt`. It also reads the time of the last commit, which is how the Addon Manager spots updates.
 4. Adds the search tags, and "(WIP)" to the work in progress names. These changes are only in the catalog's copy of `package.xml`: each addon still installs with its own files.
-5. Publishes the catalog zip, its hash and the index page to GitHub Pages, if the catalog changed.
+5. Lists this repository itself, as `freecad-addons`, with the addons of the sections under `catalog_addon` `offer` as dependencies in its catalog copy of `package.xml`. That is how it offers to install them. They are only in the catalog's copy, because the Addon Manager treats a dependency it can't find in its catalog as a Python package and offers to pip install it. For the same reason it uses one catalog entry per FreeCAD version limit, so each FreeCAD only sees the addons it shows.
+6. Publishes the catalog zip, its hash and the index page to GitHub Pages, if the catalog changed.
 
 Official addons normally download from a copy stored next to the official catalog. The Addon Manager looks for that copy next to whichever catalog it loaded, so this catalog clears that path, and the Addon Manager downloads official addons from their own git hosts instead.
 
@@ -96,6 +100,8 @@ Edit `addons.json`, run `python3 build.py --readme` to update the list above, an
 - `package_xml`: a file in `metadata/`, for an addon with no `package.xml` of its own. The Addon Manager shows it before install, but it is never installed. The version comes from the date of the last commit.
 - `icon`: an icon path in the addon's repository, when its `package.xml` names none.
 - `freecad_min` and `freecad_max`: hide the addon from other FreeCAD versions.
+
+`catalog_addon` describes this repository's own catalog entry. Its `offer` lists the section IDs (`released`, `wip`, `used`) whose addons it offers to install. An offered addon can have `freecad_min` but not `freecad_max`: the build fails rather than offer an addon a FreeCAD can't see.
 
 `python3 build.py` builds the catalog into `dist/` locally. It needs Python 3.9 or newer and git.
 

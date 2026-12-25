@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <package format="1" xmlns="https://wiki.freecad.org/Package_Metadata">
   <name>i-machine-things addons</name>
-  <description>Adds Allan's addons to the Addon Manager, next to FreeCAD's official ones: estimateWB, Weld, DXF Export Units, In-process Stock and the other addons he uses. Install it and restart FreeCAD.</description>
+  <description>Adds Allan's addons to the Addon Manager, next to FreeCAD's official ones: estimateWB, Weld, DXF Export Units, In-process Stock and the other addons he uses. Install it and restart FreeCAD: the Addon Manager then offers to install the released ones and the others he uses.</description>
   <version>1.0.2</version>
   <date>2026-12-25</date>
   <maintainer email="allann2020@gmail.com">Allan Noble</maintainer>

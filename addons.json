@@ -6,6 +6,15 @@
     "Estimate": "The original of estimateWB. Both install the same freecad.estimateWB Python package, so FreeCAD can only load one of them.",
     "LiveSectionAnalyzer": "The original of LiveSectionAnalyzer (fork). Both install to Mod/LiveSectionAnalyzer, so the fork, with its fixes, is listed instead."
   },
+  "catalog_addon": {
+    "id": "freecad-addons",
+    "repository": "https://github.com/i-machine-things/freecad-addons",
+    "git_ref": "main",
+    "offer": [
+      "released",
+      "used"
+    ]
+  },
   "sections": [
     {
       "id": "released",
