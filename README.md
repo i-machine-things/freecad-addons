@@ -30,6 +30,8 @@ Works with the Addon Manager in FreeCAD 1.1 and 26.3. In the Addon Manager, sear
 
 If one of these addons is set up as a custom repository in the Addon Manager's settings, remove it there. A custom repository takes priority over the catalog entry with the same name.
 
+If you installed the original LiveSectionAnalyzer before switching to this catalog, uninstall it in the Addon Manager, restart FreeCAD, then install LiveSectionAnalyzer again to get the fork. Updating it is not enough: the Addon Manager updates an installed addon from the repository it was first cloned from, so the original would keep updating instead of the fork. A copy that was not installed with git (from a zip, or copied in by hand) has no such link, and the Addon Manager replaces it with the fork on the next update.
+
 ## Addons
 
 An addon with versions in the FreeCAD column only shows in the Addon Manager of those FreeCAD versions.
