@@ -30,6 +30,8 @@ Works with the Addon Manager in FreeCAD 1.1 and 26.3. In the Addon Manager, sear
 
 If one of these addons is set up as a custom repository in the Addon Manager's settings, remove it there. A custom repository takes priority over the catalog entry with the same name.
 
+If you installed the original LiveSectionAnalyzer before switching to this catalog, uninstall it in the Addon Manager, restart FreeCAD, then install LiveSectionAnalyzer again to get the fork. Updating it is not enough: the Addon Manager updates an installed addon from the repository it was first cloned from, so the original would keep updating instead of the fork. A copy that was not installed with git (from a zip, or copied in by hand) has no such link, and the Addon Manager replaces it with the fork on the next update.
+
 ## Addons
 
 An addon with versions in the FreeCAD column only shows in the Addon Manager of those FreeCAD versions.
@@ -52,17 +54,19 @@ An addon with versions in the FreeCAD column only shows in the Addon Manager of 
 |---|---|---|---|
 | Weld | `Mod/Weld` | [i-machine-things/freecad-weld](https://github.com/i-machine-things/freecad-weld) `master` |  |
 | DXF Export Units | `Mod/DXFExportUnits` | [i-machine-things/DXFExportUnits](https://github.com/i-machine-things/DXFExportUnits) `main` | 1.1.3 and later |
+| Hole Count | `Mod/freecad-holecount` | [i-machine-things/freecad-holecount](https://github.com/i-machine-things/freecad-holecount) `master` |  |
 
 ### Not mine, but I use them
 
 | Addon | Installs as | Source | FreeCAD |
 |---|---|---|---|
 | Pimp My FreeCAD | `Mod/PimpMyFreeCAD` | [sedatkrn/PimpMyFreeCAD](https://github.com/sedatkrn/PimpMyFreeCAD) `main` |  |
-| LiveSectionAnalyzer | `Mod/LiveSectionAnalyzer` | FreeCAD's official catalog |  |
+| LiveSectionAnalyzer (fork) | `Mod/LiveSectionAnalyzer` | [i-machine-things/FreeCAD-LiveSectionAnalyzer](https://github.com/i-machine-things/FreeCAD-LiveSectionAnalyzer) `main` |  |
 
 ### Left out of the official catalog
 
 - **Estimate**: The original of estimateWB. Both install the same freecad.estimateWB Python package, so FreeCAD can only load one of them.
+- **LiveSectionAnalyzer**: The original of LiveSectionAnalyzer (fork). Both install to Mod/LiveSectionAnalyzer, so the fork, with its fixes, is listed instead.
 
 <!-- addons:end -->
 

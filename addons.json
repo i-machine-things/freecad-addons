@@ -3,7 +3,8 @@
   "site": "https://i-machine-things.github.io/freecad-addons/",
   "tag": "i-machine-things",
   "hide": {
-    "Estimate": "The original of estimateWB. Both install the same freecad.estimateWB Python package, so FreeCAD can only load one of them."
+    "Estimate": "The original of estimateWB. Both install the same freecad.estimateWB Python package, so FreeCAD can only load one of them.",
+    "LiveSectionAnalyzer": "The original of LiveSectionAnalyzer (fork). Both install to Mod/LiveSectionAnalyzer, so the fork, with its fixes, is listed instead."
   },
   "sections": [
     {
@@ -59,6 +60,12 @@
           "git_ref": "main",
           "package_xml": "metadata/DXFExportUnits.xml",
           "freecad_min": "1.1.3"
+        },
+        "freecad-holecount": {
+          "name": "Hole Count",
+          "repository": "https://github.com/i-machine-things/freecad-holecount",
+          "git_ref": "master",
+          "package_xml": "metadata/freecad-holecount.xml"
         }
       }
     },
@@ -72,8 +79,9 @@
           "git_ref": "main"
         },
         "LiveSectionAnalyzer": {
-          "name": "LiveSectionAnalyzer",
-          "official": true
+          "name": "LiveSectionAnalyzer (fork)",
+          "repository": "https://github.com/i-machine-things/FreeCAD-LiveSectionAnalyzer",
+          "git_ref": "main"
         }
       }
     }

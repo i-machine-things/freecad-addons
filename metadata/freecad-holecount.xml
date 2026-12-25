@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Shown by the Addon Manager before install, never installed: freecad-holecount is a bare
+     macro repository with no package.xml of its own. The Addon Manager copies its .FCMacro
+     into the macro folder on install whatever this file says. The build fills in version and
+     date from the last commit. -->
+<package format="1" xmlns="https://wiki.freecad.org/Package_Metadata">
+  <name>Hole Count</name>
+  <description>Counts the round holes in a shape per diameter and writes the counts to a spreadsheet, one per scanned body. Works on reconstructed geometry where one hole wall is split into several faces, and leaves bosses, dowels and fillets out of the count.</description>
+  <maintainer>Allan Noble</maintainer>
+  <license>GPL-3.0</license>
+  <url type="repository" branch="master">https://github.com/i-machine-things/freecad-holecount</url>
+  <url type="bugtracker">https://github.com/i-machine-things/freecad-holecount/issues</url>
+  <url type="readme">https://github.com/i-machine-things/freecad-holecount/raw/master/README.md</url>
+  <tag>holes</tag>
+  <tag>spreadsheet</tag>
+  <content>
+    <macro>
+      <name>HoleCountBySize</name>
+      <file>HoleCountBySize.FCMacro</file>
+    </macro>
+  </content>
+</package>
